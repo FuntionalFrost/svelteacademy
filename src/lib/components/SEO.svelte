@@ -46,10 +46,7 @@
 				? image
 				: `${siteUrl}${image.startsWith('/') ? image : '/' + image}`;
 		}
-		if (type === 'article') {
-			return `${siteUrl}/api/og?title=${encodeURIComponent(title)}&tag=${encodeURIComponent(tag || 'Guide')}&badge=Svelte%205`;
-		}
-		return `${siteUrl}/api/og?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}&badge=Svelte%205`;
+		return `${siteUrl}/og-image.png`;
 	});
 
 	let articleSchema = $derived(
@@ -110,6 +107,9 @@
 
 	{#if publishDate}
 		<meta property="article:published_time" content={publishDate} />
+	{/if}
+	{#if type === 'article' && tag}
+		<meta property="article:tag" content={tag} />
 	{/if}
 
 	<!-- Schema.org JSON-LD Structured Data -->

@@ -7,7 +7,7 @@ export type GuideDetail = GuideMeta;
 export type { GuideLink };
 
 export const load: PageLoad = async ({ params }) => {
-	const result = getGuideBySlug(params.slug);
+	const result = await getGuideBySlug(params.slug);
 
 	if (!result) {
 		throw error(404, `Guide "${params.slug}" not found`);

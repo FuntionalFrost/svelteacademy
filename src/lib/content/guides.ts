@@ -38,9 +38,13 @@ interface MarkdownModule {
 	date?: string;
 }
 
-const modules = import.meta.glob<MarkdownModule>('/src/lib/content/guides/*.md', {
-	eager: true
+const metadataModules = import.meta.glob<Partial<GuideMeta>>('/src/lib/content/guides/*.md', {
+	eager: true,
+	query: '?metadata',
+	import: 'default'
 });
+
+const bodyModules = import.meta.glob<MarkdownModule>('/src/lib/content/guides/*.md');
 
 function parseLevel(raw?: string): GuideLevel {
 	const level = String(raw || 'beginner').toLowerCase();
@@ -57,11 +61,10 @@ export const levelBadgeStyles: Record<GuideLevel, string> = {
 };
 
 export function getAllGuides(): GuideMeta[] {
-	return Object.entries(modules)
+	return Object.entries(metadataModules)
 		.filter(([path]) => !path.includes('/_'))
-		.map(([path, mod]) => {
+		.map(([path, meta = {}]) => {
 			const slug = path.split('/').pop()?.replace('.md', '') || '';
-			const meta = mod.metadata || mod.meta || mod || {};
 
 			const fallbackTitle = slug
 				.replace(/[-_]/g, ' ')
@@ -69,16 +72,14 @@ export function getAllGuides(): GuideMeta[] {
 
 			return {
 				slug,
-				title: meta.title || mod.title ? String(meta.title || mod.title) : fallbackTitle,
-				description:
-					meta.description || mod.description
-						? String(meta.description || mod.description)
-						: 'Explore practical patterns and code examples for Svelte 5.',
-				category: meta.category || mod.category ? String(meta.category || mod.category) : 'General',
-				level: parseLevel(meta.level || mod.level),
-				readTime:
-					meta.readTime || mod.readTime ? String(meta.readTime || mod.readTime) : '5 min read',
-				date: meta.date || mod.date ? String(meta.date || mod.date) : undefined
+				title: meta.title ? String(meta.title) : fallbackTitle,
+				description: meta.description
+					? String(meta.description)
+					: 'Explore practical patterns and code examples for Svelte 5.',
+				category: meta.category ? String(meta.category) : 'General',
+				level: parseLevel(meta.level),
+				readTime: meta.readTime ? String(meta.readTime) : '5 min read',
+				date: meta.date ? String(meta.date) : undefined
 			};
 		});
 }
@@ -88,14 +89,15 @@ export function getAllGuideCategories(): string[] {
 	return ['All', ...new Set(guides.map((g) => g.category).filter(Boolean))];
 }
 
-export function getGuideBySlug(slug: string): GuideDetailResult | null {
-	const matchedEntry = Object.entries(modules).find(([path]) => path.endsWith(`/${slug}.md`));
+export async function getGuideBySlug(slug: string): Promise<GuideDetailResult | null> {
+	const matchedEntry = Object.entries(bodyModules).find(([path]) => path.endsWith(`/${slug}.md`));
 
 	if (!matchedEntry) {
 		return null;
 	}
 
-	const [, targetModule] = matchedEntry;
+	const [, loadModule] = matchedEntry;
+	const targetModule = await loadModule();
 	const allGuides = getAllGuides();
 	const currentIndex = allGuides.findIndex((g) => g.slug === slug);
 
