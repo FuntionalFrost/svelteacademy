@@ -1,6 +1,6 @@
 ---
 title: Shared Modules and Security Boundaries
-description: Organizing reusable components with $lib and preventing sensitive code leaks with $lib/server.
+description: Organizing reusable components with #lib and preventing sensitive code leaks with #lib/server.
 trackId: basic-sveltekit
 level: beginner
 readTime: 4 min read
@@ -14,7 +14,7 @@ SvelteKit includes built-in module aliases and security fences to keep your code
 
 ## 1. The `#lib` Alias
 
-The `#lib` alias maps to `src/lib/`. It lets you import components and utilities from anywhere without complex relative paths (`../../../`):
+The `#lib` subpath alias (configured in `package.json` `"imports"`) maps to `src/lib/`. In SvelteKit 3, `#lib` replaces the legacy `$lib` alias and lets you import components and utilities cleanly without relative paths (`../../../`):
 
 ```svelte
 <script lang="ts">
@@ -42,7 +42,7 @@ export const dbPool = new Pool({
 If you accidentally import a server module inside a client component (`+page.svelte` or `+page.ts`), the SvelteKit compiler will fail the build with an immediate security violation:
 
 ```
-Cannot import $lib/server/database.ts into client code
+Cannot import #lib/server/database.ts into client code
 ```
 
 ---

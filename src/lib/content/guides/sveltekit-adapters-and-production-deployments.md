@@ -24,14 +24,16 @@ SvelteKit uses **adapters** to transform your compiled application into optimize
 
 ## 2. Dynamic Multi-Target Adapter Switching
 
-You can configure `svelte.config.js` to dynamically select the adapter based on an environment variable, allowing the same codebase to deploy as a static site or a full-stack container:
+You can configure `vite.config.ts` to dynamically select the adapter based on an environment variable, allowing the same codebase to deploy as a static site or a full-stack container:
 
-```javascript
-// svelte.config.js
-import adapterStatic from '@sveltejs/adapter-static';
+```ts
+// vite.config.ts
 import adapterCloudflare from '@sveltejs/adapter-cloudflare';
 import adapterNode from '@sveltejs/adapter-node';
+import adapterStatic from '@sveltejs/adapter-static';
 import adapterVercel from '@sveltejs/adapter-vercel';
+import { sveltekit } from '@sveltejs/kit/vite';
+import { defineConfig } from 'vite';
 
 function getAdapter() {
 	const target = process.env.DEPLOY_TARGET || 'static';
@@ -56,12 +58,13 @@ function getAdapter() {
 	}
 }
 
-/** @type {import('@sveltejs/kit').Config} */
-export default {
-	kit: {
-		adapter: getAdapter()
-	}
-};
+export default defineConfig({
+	plugins: [
+		sveltekit({
+			adapter: getAdapter()
+		})
+	]
+});
 ```
 
 ---

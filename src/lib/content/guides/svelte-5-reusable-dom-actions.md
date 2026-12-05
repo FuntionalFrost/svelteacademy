@@ -1,16 +1,55 @@
 ---
-title: 'Building Custom DOM Actions in Svelte 5'
-description: 'Create lightweight element directives with use:action. Learn how actions integrate with $effect and manage DOM element lifecycles.'
+title: 'Building Reusable DOM Behaviors in Svelte 5: Attachments & Actions'
+description: 'Attach custom DOM behaviors with Svelte 5 {@attach} attachments and use:action directives. Learn reactive cleanup and element lifecycle management.'
 category: 'Architecture'
 level: 'advanced'
-readTime: '5 min read'
+readTime: '6 min read'
 ---
 
-Svelte **Actions** are element-level directives used to attach custom JavaScript behaviors directly to HTML nodes (such as click-outside detection, tooltips, or focus traps).
+Svelte provides **Attachments (`{@attach ...}`)** (introduced in Svelte 5.29) and **Actions (`use:action`)** to bind custom JavaScript behaviors directly to DOM nodes (such as click-outside detection, tooltips, canvas rendering, or focus traps).
 
 ---
 
-## 1. Creating a Click-Outside Action
+## 1. Modern Svelte 5 Attachments (`{@attach ...}`)
+
+Attachments run in an `$effect` when the element mounts (and re-run when reactive state read inside them changes), returning an optional cleanup function:
+
+```svelte
+<script lang="ts">
+	import type { Attachment } from 'svelte/attachments';
+
+	let isOpen = $state(false);
+
+	function clickOutside(onOutsideClick: () => void): Attachment<HTMLElement> {
+		return (element) => {
+			function handleClick(event: MouseEvent) {
+				if (!element.contains(event.target as Node)) {
+					onOutsideClick();
+				}
+			}
+
+			document.addEventListener('click', handleClick, true);
+			return () => document.removeEventListener('click', handleClick, true);
+		};
+	}
+</script>
+
+<button onclick={() => (isOpen = true)}>Open Modal</button>
+
+{#if isOpen}
+	<div class="modal" {@attach clickOutside(() => (isOpen = false))}>
+		<h3>Modal Dialog</h3>
+		<p>Click anywhere outside this box to dismiss.</p>
+	</div>
+{/if}
+```
+
+> [!TIP]
+> Attachments also pass automatically into wrapper components when they spread `{...props}` onto an inner element — solving a major limitation of `use:action`.
+
+---
+
+## 2. Classic Actions (`use:action`) & `fromAction`
 
 An action is a plain JavaScript function that receives a target DOM element and returns an optional cleanup destroy method:
 

@@ -109,25 +109,21 @@ When an error is thrown, SvelteKit walks up the route tree to find the nearest `
 
 ## 3. Strict Environment Variable Isolation
 
-SvelteKit provides four specialized `$env` import paths to prevent accidental leaks of private tokens into client-side bundles:
+In SvelteKit 3, environment variables are declared explicitly in `src/env.ts` via `defineEnvVars` (`@sveltejs/kit/env`) and imported from two guarded modules (`$app/env/private` and `$app/env/public`), replacing the legacy SvelteKit 2 `$env/*` modules:
 
 ```
-$env/
-├── static/
-│   ├── private  <- Compile-time replaced secrets (Server Only)
-│   └── public   <- Compile-time replaced safe constants (Server & Client)
-└── dynamic/
-    ├── private  <- Runtime dynamic secrets (Server Only, e.g., Docker env)
-    └── public   <- Runtime dynamic safe variables (Server & Client)
+$app/env/
+├── private  <- Server-only secrets (default in src/env.ts)
+└── public   <- Browser-safe constants ({ public: true } in src/env.ts)
 ```
 
 ### Private Secrets (Server-Only)
 
-Attempting to import from `$env/static/private` or `$env/dynamic/private` inside client-side components (`+page.svelte`) triggers a **compile-time build error**:
+Attempting to import from `$app/env/private` inside client-side components (`+page.svelte`) triggers a **compile-time build error**:
 
 ```typescript
 // src/lib/server/database.ts (Safe server file)
-import { DATABASE_URL, STRIPE_SECRET_KEY } from '$env/static/private';
+import { DATABASE_URL, STRIPE_SECRET_KEY } from '$app/env/private';
 import postgres from 'postgres';
 
 export const sql = postgres(DATABASE_URL);
@@ -135,12 +131,12 @@ export const sql = postgres(DATABASE_URL);
 
 ### Public Constants
 
-Public variables must be prefixed with `PUBLIC_` (configurable in `svelte.config.js`):
+Mark safe browser variables with `public: true` (and optionally `static: true` for build-time dead-code elimination) in `src/env.ts`:
 
 ```svelte
 <!-- src/routes/+page.svelte (Safe client component) -->
 <script lang="ts">
-	import { PUBLIC_APP_URL } from '$env/static/public';
+	import { PUBLIC_APP_URL } from '$app/env/public';
 </script>
 
 <a href={PUBLIC_APP_URL}>Visit Portal</a>

@@ -148,9 +148,7 @@
 	}
 
 	// --- 8. Environment Security Matrix ---
-	let selectedEnvModule = $state<
-		'$env/static/private' | '$env/dynamic/public' | '$env/static/public'
-	>('$env/static/private');
+	let selectedEnvModule = $state<'$app/env/private' | '$app/env/public'>('$app/env/private');
 </script>
 
 <div class="relative overflow-hidden rounded-2xl bg-zinc-950 p-4 text-zinc-100 shadow-2xl sm:p-6">
@@ -651,22 +649,22 @@
 				<button
 					type="button"
 					class="flex-1 cursor-pointer rounded-lg px-3 py-1.5 font-mono text-xs transition {selectedEnvModule ===
-					'$env/static/private'
+					'$app/env/private'
 						? 'bg-orange-500/20 font-bold text-orange-400'
 						: 'bg-zinc-900 text-zinc-400 hover:text-zinc-200'}"
-					onclick={() => (selectedEnvModule = '$env/static/private')}
+					onclick={() => (selectedEnvModule = '$app/env/private')}
 				>
-					$env/static/private
+					$app/env/private
 				</button>
 				<button
 					type="button"
 					class="flex-1 cursor-pointer rounded-lg px-3 py-1.5 font-mono text-xs transition {selectedEnvModule ===
-					'$env/dynamic/public'
+					'$app/env/public'
 						? 'bg-emerald-500/20 font-bold text-emerald-400'
 						: 'bg-zinc-900 text-zinc-400 hover:text-zinc-200'}"
-					onclick={() => (selectedEnvModule = '$env/dynamic/public')}
+					onclick={() => (selectedEnvModule = '$app/env/public')}
 				>
-					$env/dynamic/public
+					$app/env/public
 				</button>
 			</div>
 
@@ -674,17 +672,17 @@
 				<div class="flex justify-between font-mono">
 					<span class="text-zinc-500">Target Scope:</span>
 					<span class="font-bold text-zinc-100">
-						{selectedEnvModule.includes('private')
+						{selectedEnvModule === '$app/env/private'
 							? 'Server-Only (Private Fence)'
 							: 'Public (Client & Server)'}
 					</span>
 				</div>
 				<div class="flex justify-between font-mono">
-					<span class="text-zinc-500">Evaluation Time:</span>
+					<span class="text-zinc-500">src/env.ts Config:</span>
 					<span class="font-bold text-zinc-100">
-						{selectedEnvModule.includes('static')
-							? 'Build-Time (Constant Inlined)'
-							: 'Runtime (Per Request)'}
+						{selectedEnvModule === '$app/env/private'
+							? '{ } (Default Private)'
+							: '{ public: true }'}
 					</span>
 				</div>
 			</div>

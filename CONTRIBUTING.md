@@ -32,7 +32,7 @@ We welcome contributions of all kinds: from fixing typos and adding code explana
    ```bash
    pnpm run check    # Type-checking via svelte-check
    pnpm run lint     # Code formatting & ESLint verification
-   pnpm run build    # Netlify edge prerender production build
+   pnpm run build    # Cloudflare Pages static prerender production build
    ```
 
 ---
@@ -57,9 +57,13 @@ readTime: '6 min read'
 
 You can embed standard Markdown, syntax-highlighted code blocks (with language identifiers like `svelte`, `ts`, `js`), and interactive Svelte components directly in your guide!
 
-### 2. Updating the Cheatsheet
+### 2. Updating the Curriculum
 
-Cheatsheet items are configured in `src/routes/cheatsheet/+page.ts`. Each rune entry includes:
+Curriculum tracks and lesson metadata live in `src/lib/content/curriculum.ts`, and lesson prose lives as MDsveX (`.md`) files under `src/lib/content/learn/<track>/<slug>.md`.
+
+### 3. Updating the Cheatsheet
+
+Cheatsheet items are configured in `src/lib/content/cheatsheet.ts`. Each rune entry includes:
 
 - `id`: URL-safe anchor tag (e.g. `state`, `derived`)
 - `name`: Rune name (e.g. `$state`)
@@ -69,7 +73,7 @@ Cheatsheet items are configured in `src/routes/cheatsheet/+page.ts`. Each rune e
 - `example`: Code snippet for syntax comparison
 - `notes`: Pro-tip / performance advice
 
-### 3. Adding Playground Visualizers
+### 4. Adding Playground Visualizers
 
 Interactive demos are located in `src/lib/components/` and rendered inside `src/routes/playground/+page.svelte`. Demos leverage native Svelte 5 runes (`$state`, `$derived`, `$effect`) to display real-time signal mechanics.
 

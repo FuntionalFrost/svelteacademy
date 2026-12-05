@@ -23,8 +23,8 @@ readTime: 4 min read
 ```
 my-sveltekit-app/
 ├── src/
-│   ├── lib/                  # Reusable components & shared code ($lib)
-│   │   └── server/           # Server-only modules ($lib/server)
+│   ├── lib/                  # Reusable components & shared code (#lib)
+│   │   └── server/           # Server-only modules (#lib/server)
 │   ├── routes/               # File-based routing tree
 │   │   ├── +layout.svelte    # Global shell & persistent layout
 │   │   ├── +page.svelte      # Root page (/)

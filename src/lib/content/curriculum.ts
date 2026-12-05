@@ -312,7 +312,7 @@ export const CURRICULUM_TRACKS: TrackMeta[] = [
 				trackId: 'basic-sveltekit',
 				trackTitle: 'Basic SvelteKit',
 				description:
-					'$lib alias, server-only code security boundaries ($lib/server), and static asset hosting.',
+					'#lib alias, server-only code security boundaries (#lib/server), and static asset hosting.',
 				level: 'beginner',
 				readTime: '4 min read',
 				order: 5
@@ -446,7 +446,7 @@ export const CURRICULUM_TRACKS: TrackMeta[] = [
 				trackId: 'advanced-sveltekit',
 				trackTitle: 'Advanced SvelteKit',
 				description:
-					'Static vs dynamic, public vs private ($env/static/private, $env/dynamic/public) security.',
+					'Explicit typed environment variables in src/env.ts ($app/env/private & $app/env/public).',
 				level: 'intermediate',
 				readTime: '5 min read',
 				order: 7

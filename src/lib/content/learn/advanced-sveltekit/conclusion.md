@@ -17,19 +17,23 @@ Congratulations on reaching the final lesson of the SvelteAcademy curriculum! Yo
 SvelteKit's adapter system compiles your app for any target host platform:
 
 ```ts
-// svelte.config.js
+// vite.config.ts
 import adapter from '@sveltejs/adapter-auto';
 // or:
 // import adapter from '@sveltejs/adapter-static'; // SSG / SPA
 // import adapter from '@sveltejs/adapter-node';   // Docker / VPS / Node.js
 // import adapter from '@sveltejs/adapter-cloudflare'; // Edge Workers
 // import adapter from '@sveltejs/adapter-vercel'; // Vercel Edge/Serverless
+import { sveltekit } from '@sveltejs/kit/vite';
+import { defineConfig } from 'vite';
 
-export default {
-	kit: {
-		adapter: adapter()
-	}
-};
+export default defineConfig({
+	plugins: [
+		sveltekit({
+			adapter: adapter()
+		})
+	]
+});
 ```
 
 ---

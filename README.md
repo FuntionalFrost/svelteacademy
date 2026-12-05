@@ -7,7 +7,7 @@
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-svelteacademy.pages.dev-0051C3?style=flat&logo=cloudflarepages&logoColor=white)](https://svelteacademy.pages.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 [![Svelte](https://img.shields.io/badge/Svelte-5.0+-ff3e00.svg?logo=svelte)](https://svelte.dev)
-[![SvelteKit](https://img.shields.io/badge/SvelteKit-3.1+-orange.svg?logo=svelte)](https://kit.svelte.dev)
+[![SvelteKit](https://img.shields.io/badge/SvelteKit-3.4+-orange.svg?logo=svelte)](https://kit.svelte.dev)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8.svg?logo=tailwindcss)](https://tailwindcss.com)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -25,7 +25,7 @@
 
 - **⚡ Svelte 5 Runes Native:** Fine-grained reactivity powered by `$state`, `$derived`, `$derived.by`, `$effect`, `$effect.pre`, `$props`, `$bindable`, and `untrack()`.
 - **🎓 35-Lesson Interactive Curriculum:** 4 structured tracks (Basic Svelte, Advanced Svelte, Basic SvelteKit, Advanced SvelteKit) featuring embedded micro-simulators and persistent mastery tracking.
-- **🎨 Built With & Powered By Yaxa UI:** High-performance Svelte 5 UI primitives, zero-WASM syntax tokenization, and pre-bundled design system from [Yaxa UI](https://yaxa.vercel.app) (`yaxa-svelte` v2.1.0).
+- **🎨 Built With & Powered By Yaxa UI:** High-performance Svelte 5 UI primitives, zero-WASM syntax tokenization, and pre-bundled design system from [Yaxa UI](https://yaxa.vercel.app) (`yaxa-svelte` v2.13.0).
 - **🔍 Universal ⌘K Command Palette:** Keyboard-first instant search modal (`Cmd+K` / `Ctrl+K`) that searches runes, architectural guides, and platform tools.
 - **🧪 Interactive Signal Sandbox:** Live `/playground` route featuring interactive state mutations, derived signal trees, and class-based reactive service visualizers.
 - **📑 23 In-Depth Guides:** Production architecture walkthroughs, React 19 vs Svelte 5 benchmarks, form action patterns, and SSR streaming guides.
@@ -34,16 +34,16 @@
 - **📜 Sticky Table of Contents:** `IntersectionObserver`-driven reading companion that tracks headings in real-time.
 - **📊 Scroll Reading Progress:** Viewport-aware progress indicator for long-form tutorials.
 - **🌗 Zero-Flash Dark Mode:** Native Svelte 5 `$state` store with OS preference synchronization and zero flash.
-- **🌐 SEO & Web Feeds:** Prerendered HTML, dynamic XML sitemaps, RSS feeds, and OpenGraph static vector/raster preview cards.
+- **🌐 SEO & AI Discoverability:** Prerendered HTML, dynamic XML/XSL sitemaps, RSS feeds, `/llms.txt` AI context endpoint, and OpenGraph social preview cards.
 
 ---
 
 ## 🛠️ Tech Stack
 
 - **Framework:** [SvelteKit 3](https://kit.svelte.dev/) + [Svelte 5](https://svelte.dev/)
-- **UI Primitives & Design System:** Powered by [Yaxa UI](https://yaxa.vercel.app) (`yaxa-svelte` v2.1.0)
+- **UI Primitives & Design System:** Powered by [Yaxa UI](https://yaxa.vercel.app) (`yaxa-svelte` v2.13.0 + `yaxa-svelte/seo`)
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/), `@tailwindcss/typography`, OKLCH palette
-- **Content Engine:** [MDsveX](https://mdsvex.pngwn.io/)
+- **Content Engine:** [MDsveX 1.0](https://mdsvex.pngwn.io/) (`?metadata` lazy-loaded guides + build-time lessons)
 - **Syntax Highlighting:** Pure JavaScript Zero-WASM Multi-Language Tokenizer
 - **Theme Management:** Native Svelte 5 Runes Reactive Store (`theme.svelte.ts`)
 - **Icons:** [@lucide/svelte](https://lucide.dev/guide/packages/lucide-svelte)
@@ -55,8 +55,8 @@
 
 ### Prerequisites
 
-- Node.js 22+ (Node.js 24 recommended)
-- pnpm 10+ (or npm / yarn)
+- Node.js 24+
+- pnpm 12+ (or npm / yarn)
 
 ### Installation & Run
 
@@ -118,10 +118,12 @@ svelteacademy/
 │       ├── cheatsheet/               # Svelte 5 Runes reference guide
 │       ├── guides/                   # Guide catalog & dynamic reader ([slug])
 │       ├── learn/                    # 35-lesson interactive curriculum & reader ([track]/[slug])
+│       ├── llms.txt/                 # Static llms.txt AI search context endpoint
 │       ├── playground/               # Live interactive signal sandbox
-│       ├── robots.txt/               # Dynamic robots.txt endpoint
+│       ├── robots.txt/               # Prerendered robots.txt endpoint
 │       ├── rss.xml/                  # Syndication RSS feed
-│       └── sitemap.xml/              # Dynamic XML sitemap
+│       ├── sitemap.xml/              # Dynamic XML sitemap
+│       └── sitemap.xsl/              # Styled XSL stylesheet for sitemap.xml
 ├── CONTRIBUTING.md                   # Community contribution guidelines
 ├── LICENSE                           # MIT License
 └── vite.config.ts                    # Vite 8 build pipeline & SvelteKit/MDsveX config

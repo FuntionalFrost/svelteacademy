@@ -58,18 +58,23 @@ When users navigate away and click "Back", prevent loss of unsaved textarea inpu
 
 ## 3. Content Security Policy (CSP)
 
-Configure strict nonces and CSP directives in `svelte.config.js`:
+Configure strict nonces and CSP directives in `vite.config.ts`:
 
-```js
-// svelte.config.js
-export default {
-	kit: {
-		csp: {
-			mode: 'auto',
-			directives: {
-				'script-src': ['self']
+```ts
+// vite.config.ts
+import { sveltekit } from '@sveltejs/kit/vite';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+	plugins: [
+		sveltekit({
+			csp: {
+				mode: 'auto',
+				directives: {
+					'script-src': ['self']
+				}
 			}
-		}
-	}
-};
+		})
+	]
+});
 ```
