@@ -8,7 +8,7 @@ readTime: 5 min read
 
 # Production Deployments and Conclusion
 
-Congratulations on reaching the final lesson of the SvelteAcademy curriculum! You've mastered core reactivity, runes, snippets, actions, motion, SvelteKit routing, server actions, hooks, streaming, and security.
+Congratulations on reaching the final lesson of the SvelteAcademy curriculum! You've mastered core reactivity, runes, snippets, attachments, motion, SvelteKit routing, server actions, hooks, streaming, remote functions, and security.
 
 ---
 
@@ -52,3 +52,6 @@ Before shipping to production:
 ## 3. Graduation Mastery
 
 You have completed all four tracks of the curriculum! Track your progress, unlock your completion badge in the learning portal dashboard, and start building high-performance web applications with Svelte 5 and SvelteKit.
+
+> [!TIP]
+> **Explore Live Full-Stack Backend Features:** SvelteAcademy runs 100% statically on `@sveltejs/adapter-static`. To inspect a live production full-stack SvelteKit 3 backend with authentication, Drizzle ORM, server hooks, and edge RPC in action, explore the [SuperSvelte companion stack](https://supersvelte.netlify.app).

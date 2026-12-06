@@ -698,20 +698,31 @@
 						SvelteKit Full-Stack Pipeline
 					</span>
 				</div>
-				<Button
-					size="xs"
-					class="bg-orange-500 font-bold text-white hover:bg-orange-600"
-					onclick={simulateStreamingWaterfall}
-					disabled={isStreaming}
-				>
-					{#if isStreaming}
-						<RefreshCw class="mr-1 size-3 animate-spin" />
-						Executing...
-					{:else}
-						<Play class="mr-1 size-3" />
-						Run Pipeline
-					{/if}
-				</Button>
+				<div class="flex items-center gap-2">
+					<a
+						href="https://supersvelte.netlify.app"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-400 transition hover:border-emerald-400/50 hover:bg-emerald-500/20"
+					>
+						<span>Live Full-Stack Demo</span>
+						<ExternalLink class="size-3" />
+					</a>
+					<Button
+						size="xs"
+						class="bg-orange-500 font-bold text-white hover:bg-orange-600"
+						onclick={simulateStreamingWaterfall}
+						disabled={isStreaming}
+					>
+						{#if isStreaming}
+							<RefreshCw class="mr-1 size-3 animate-spin" />
+							Executing...
+						{:else}
+							<Play class="mr-1 size-3" />
+							Run Pipeline
+						{/if}
+					</Button>
+				</div>
 			</div>
 
 			<div

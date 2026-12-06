@@ -24,7 +24,7 @@
 ### ✨ Key Features
 
 - **⚡ Svelte 5 Runes Native:** Fine-grained reactivity powered by `$state`, `$derived`, `$derived.by`, `$effect`, `$effect.pre`, `$props`, `$bindable`, and `untrack()`.
-- **🎓 35-Lesson Interactive Curriculum:** 4 structured tracks (Basic Svelte, Advanced Svelte, Basic SvelteKit, Advanced SvelteKit) featuring embedded micro-simulators and persistent mastery tracking.
+- **🎓 36-Lesson Interactive Curriculum:** 4 structured tracks (Basic Svelte, Advanced Svelte, Basic SvelteKit, Advanced SvelteKit) featuring embedded micro-simulators and persistent mastery tracking.
 - **🎨 Built With & Powered By Yaxa UI:** High-performance Svelte 5 UI primitives, zero-WASM syntax tokenization, and pre-bundled design system from [Yaxa UI](https://yaxa.vercel.app) (`yaxa-svelte` v2.13.0).
 - **🔍 Universal ⌘K Command Palette:** Keyboard-first instant search modal (`Cmd+K` / `Ctrl+K`) that searches runes, architectural guides, and platform tools.
 - **🧪 Interactive Signal Sandbox:** Live `/playground` route featuring interactive state mutations, derived signal trees, and class-based reactive service visualizers.
@@ -107,17 +107,17 @@ svelteacademy/
 │   │   │   └── ThemeToggle.svelte          # Dark/Light mode switcher
 │   │   └── content/
 │   │       ├── cheatsheet.ts         # Runes syntax dataset & card search definitions
-│   │       ├── curriculum.ts         # 35 curriculum lessons across 4 tracks
+│   │       ├── curriculum.ts         # 36 curriculum lessons across 4 tracks
 │   │       ├── guides.ts             # Guide catalog metadata & slug resolution
 │   │       ├── guides/               # 23 MDsveX production architecture guides
-│   │       └── learn/                # 35 MDsveX interactive lessons
+│   │       └── learn/                # 36 MDsveX interactive lessons
 │   └── routes/
 │       ├── +layout.svelte            # Root layout with navbar and footer
 │       ├── +layout.ts                # Global prerender = true Edge configuration
 │       ├── +page.svelte              # Landing page hero & comparison showcase
 │       ├── cheatsheet/               # Svelte 5 Runes reference guide
 │       ├── guides/                   # Guide catalog & dynamic reader ([slug])
-│       ├── learn/                    # 35-lesson interactive curriculum & reader ([track]/[slug])
+│       ├── learn/                    # 36-lesson interactive curriculum & reader ([track]/[slug])
 │       ├── llms.txt/                 # Static llms.txt AI search context endpoint
 │       ├── playground/               # Live interactive signal sandbox
 │       ├── robots.txt/               # Prerendered robots.txt endpoint

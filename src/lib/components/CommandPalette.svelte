@@ -34,7 +34,7 @@
 		{
 			id: 'page-learn',
 			title: 'Svelte 5 & SvelteKit Curriculum',
-			description: '35 structured lessons covering basic and advanced Svelte & SvelteKit',
+			description: '36 structured lessons covering basic and advanced Svelte & SvelteKit',
 			category: 'Learn',
 			type: 'page',
 			href: '/learn'

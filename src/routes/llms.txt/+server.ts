@@ -22,7 +22,7 @@ export const GET: RequestHandler = createLlmsTxtHandler({
 				{
 					title: 'Interactive Curriculum',
 					url: '/learn',
-					description: '35 structured lessons across 4 Svelte 5 & SvelteKit tracks'
+					description: '36 structured lessons across 4 Svelte 5 & SvelteKit tracks'
 				},
 				{
 					title: 'Signal Sandbox & Playground',
@@ -43,7 +43,7 @@ export const GET: RequestHandler = createLlmsTxtHandler({
 		},
 		{
 			title: 'Curriculum Tracks',
-			description: 'Guided 35-lesson Svelte 5 & SvelteKit learning path.',
+			description: 'Guided 36-lesson Svelte 5 & SvelteKit learning path.',
 			links: getAllTracks().flatMap((track) =>
 				track.lessons.map((lesson) => ({
 					title: `${track.title}: ${lesson.title}`,

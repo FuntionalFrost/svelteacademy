@@ -21,7 +21,7 @@
 
 <SEO
 	title="Svelte 5 & SvelteKit Interactive Curriculum — SvelteAcademy"
-	description="Master Svelte 5 runes, fine-grained reactivity, and SvelteKit 3 full-stack application development across 35 practical lessons."
+	description="Master Svelte 5 runes, fine-grained reactivity, and SvelteKit 3 full-stack application development across 36 practical lessons."
 />
 
 <div class="container mx-auto max-w-6xl space-y-12 px-4 py-12">
@@ -43,7 +43,7 @@
 		</h1>
 
 		<p class="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-			A demonstrative 35-lesson journey from basic reactive signals to enterprise full-stack
+			A demonstrative 36-lesson journey from basic reactive signals to enterprise full-stack
 			architecture.
 		</p>
 	</header>
@@ -120,7 +120,7 @@
 	<section class="space-y-6">
 		<div class="flex items-center justify-between">
 			<h2 class="text-2xl font-bold tracking-tight text-foreground">Curriculum Tracks</h2>
-			<span class="font-mono text-xs text-muted-foreground">4 Tracks · 35 Lessons</span>
+			<span class="font-mono text-xs text-muted-foreground">4 Tracks · 36 Lessons</span>
 		</div>
 
 		<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">

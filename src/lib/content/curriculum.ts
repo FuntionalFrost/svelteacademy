@@ -452,6 +452,17 @@ export const CURRICULUM_TRACKS: TrackMeta[] = [
 				order: 7
 			},
 			{
+				slug: 'remote-functions',
+				title: 'Remote Functions',
+				trackId: 'advanced-sveltekit',
+				trackTitle: 'Advanced SvelteKit',
+				description:
+					'Type-safe client-server RPC with $app/server (query, form, command, prerender) in .remote.ts files.',
+				level: 'advanced',
+				readTime: '7 min read',
+				order: 8
+			},
+			{
 				slug: 'conclusion',
 				title: 'Conclusion',
 				trackId: 'advanced-sveltekit',
@@ -460,7 +471,7 @@ export const CURRICULUM_TRACKS: TrackMeta[] = [
 					'Production deployment with adapters (static, node, cloudflare, vercel) and graduation checklist.',
 				level: 'intermediate',
 				readTime: '5 min read',
-				order: 8
+				order: 9
 			}
 		]
 	}

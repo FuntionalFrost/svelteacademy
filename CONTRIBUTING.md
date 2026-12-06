@@ -59,7 +59,7 @@ You can embed standard Markdown, syntax-highlighted code blocks (with language i
 
 ### 2. Updating the Curriculum
 
-Curriculum tracks and lesson metadata live in `src/lib/content/curriculum.ts`, and lesson prose lives as MDsveX (`.md`) files under `src/lib/content/learn/<track>/<slug>.md`.
+Add or update curriculum tracks and lesson metadata in `src/lib/content/curriculum.ts`, and lesson prose as MDsveX (`.md`) files under `src/lib/content/learn/<track>/<slug>.md`.
 
 ### 3. Updating the Cheatsheet
 

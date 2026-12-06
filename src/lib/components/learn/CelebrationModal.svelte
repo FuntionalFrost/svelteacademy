@@ -43,7 +43,7 @@
 				<p class="text-xs text-muted-foreground">
 					{track
 						? `You've completed all lessons in ${track.title}.`
-						: 'You have conquered all 35 lessons of Svelte 5 and SvelteKit!'}
+						: 'You have conquered all 36 lessons of Svelte 5 and SvelteKit!'}
 				</p>
 			</div>
 
