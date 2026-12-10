@@ -60,3 +60,6 @@ export const GET: RequestHandler = () => {
 	});
 };
 ```
+
+> [!TIP]
+> **Go Deeper:** Explore streaming `ReadableStream` Server-Sent Events (SSE), WebSockets, and HMAC webhook verification in [Real-Time SvelteKit: SSE, WebSockets & Protocols](/guides/sveltekit-realtime-sse-websockets-and-protocols).

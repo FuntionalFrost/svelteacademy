@@ -28,7 +28,7 @@
 - **🎨 Built With & Powered By Yaxa UI:** High-performance Svelte 5 UI primitives, zero-WASM syntax tokenization, and pre-bundled design system from [Yaxa UI](https://yaxa.vercel.app) (`yaxa-svelte` v2.16.0).
 - **🔍 Universal ⌘K Command Palette:** Keyboard-first instant search modal (`Cmd+K` / `Ctrl+K`) that searches runes, architectural guides, and platform tools.
 - **🧪 Interactive Signal Sandbox:** Live `/playground` route featuring interactive state mutations, derived signal trees, and class-based reactive service visualizers.
-- **📑 23 In-Depth Guides:** Production architecture walkthroughs, React 19 vs Svelte 5 benchmarks, form action patterns, and SSR streaming guides.
+- **📑 30 In-Depth Guides:** Production architecture walkthroughs, React 19 vs Svelte 5 benchmarks, form action patterns, auth, storage, real-time protocols, testing, and deployment guides.
 - **📋 Deep-Linked Runes Cheatsheet:** Searchable syntax reference with copyable anchors (`#state`, `#derived`, `#effect`).
 - **⚡ Zero-WASM Code Highlighting & Copy:** Fast, compile-time syntax tokenization matching Yaxa UI with floating copy buttons.
 - **📜 Sticky Table of Contents:** `IntersectionObserver`-driven reading companion that tracks headings in real-time.
@@ -109,7 +109,7 @@ svelteacademy/
 │   │       ├── cheatsheet.ts         # Runes syntax dataset & card search definitions
 │   │       ├── curriculum.ts         # 36 curriculum lessons across 4 tracks
 │   │       ├── guides.ts             # Guide catalog metadata & slug resolution
-│   │       ├── guides/               # 23 MDsveX production architecture guides
+│   │       ├── guides/               # 30 MDsveX production architecture guides
 │   │       └── learn/                # 36 MDsveX interactive lessons
 │   └── routes/
 │       ├── +layout.svelte            # Root layout with navbar and footer

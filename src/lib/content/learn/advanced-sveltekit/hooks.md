@@ -72,3 +72,6 @@ export const handleError: HandleServerError = ({ error, event, status, message }
 	};
 };
 ```
+
+> [!TIP]
+> **Go Deeper:** See [Authentication in SvelteKit: Cookies, Sessions, JWTs & OAuth](/guides/sveltekit-auth-sessions-cookies-and-jwt) for full `App.Locals` typing, hashed DB sessions, and sliding expiration in `hooks.server.ts`.

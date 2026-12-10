@@ -9,9 +9,7 @@ interface MarkdownModule {
 	metadata?: Record<string, unknown>;
 }
 
-const modules = import.meta.glob<MarkdownModule>('/src/lib/content/learn/*/*.md', {
-	eager: true
-});
+const modules = import.meta.glob<MarkdownModule>('/src/lib/content/learn/*/*.md');
 
 export const load: PageLoad = async ({ params }) => {
 	const { track, slug } = params;
@@ -23,11 +21,13 @@ export const load: PageLoad = async ({ params }) => {
 	}
 
 	const path = `/src/lib/content/learn/${track}/${slug}.md`;
-	const mod = modules[path];
+	const loadModule = modules[path];
 
-	if (!mod) {
+	if (!loadModule) {
 		error(404, `Lesson content for "${track}/${slug}" could not be loaded.`);
 	}
+
+	const mod = await loadModule();
 
 	const { prevLesson, nextLesson } = getAdjacentLessons(track, slug);
 

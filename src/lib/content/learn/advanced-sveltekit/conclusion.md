@@ -55,3 +55,10 @@ You have completed all four tracks of the curriculum! Track your progress, unloc
 
 > [!TIP]
 > **Explore Live Full-Stack Backend Features:** SvelteAcademy runs 100% statically on `@sveltejs/adapter-static`. To inspect a live production full-stack SvelteKit 3 backend with authentication, Drizzle ORM, server hooks, and edge RPC in action, explore the [SuperSvelte companion stack](https://supersvelte.netlify.app).
+>
+> **Continue with Production Guides:**
+>
+> - [SvelteKit Adapters & Production Deployment (All 7 Official Adapters)](/guides/sveltekit-adapters-and-production-deployments)
+> - [Deployment Configs & CI/CD: Wrangler, Vercel, Netlify, Nginx & GitHub Actions](/guides/sveltekit-deployment-configs-and-ci-cd)
+> - [Databases & Object Storage: Postgres, Neon, SQLite, Turso, D1 & R2](/guides/sveltekit-databases-and-object-storage)
+> - [Testing Svelte 5 & SvelteKit: Vitest, Runes & Playwright E2E](/guides/sveltekit-testing-vitest-and-playwright)
