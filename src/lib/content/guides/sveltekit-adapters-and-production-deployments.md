@@ -79,7 +79,7 @@ export default defineConfig({
 - **`fallback`** (default `undefined`): Generates an HTML fallback page (`'200.html'` or `'404.html'`) for non-prerendered routes in SPA mode. Make sure `ssr = false` is set in your root `+layout.ts` when building a pure SPA.
 - **`precompress`** (default `false`): Pre-compresses assets and prerendered HTML with gzip and brotli (`.gz`, `.br`).
 - **`strict`** (default `true`): Fails the build if any route is neither prerendered nor covered by `fallback`. Set `strict: false` only if you intentionally omit dynamic routes.
-- **GitHub Pages & Subpaths**: Configure `paths.base` in `svelte.config.js` / `vite.config.ts`, add an empty `static/.nojekyll` file so `_app/` is served, and check `trailingSlash` (`'always'` or `'never'`) to match your host's URL normalization.
+- **GitHub Pages & Subpaths**: Configure `paths.base` inside `vite.config.ts` (`sveltekit({ paths: { base: '/repo-name' } })`), add an empty `static/.nojekyll` file so `_app/` is served, and check `trailingSlash` (`'always'` or `'never'`) to match your host's URL normalization.
 
 ---
 

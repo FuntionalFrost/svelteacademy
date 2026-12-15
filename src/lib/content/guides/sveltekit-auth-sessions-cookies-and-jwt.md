@@ -64,7 +64,7 @@ When you need verifiable claims across services without hitting a central databa
 ```ts
 // src/lib/server/jwt.ts
 import { SignJWT, jwtVerify } from 'jose';
-import { JWT_SECRET } from '$env/static/private';
+import { JWT_SECRET } from '$app/env/static/private';
 
 const secret = new TextEncoder().encode(JWT_SECRET);
 
@@ -108,7 +108,7 @@ Validate the cookie once per request in `src/hooks.server.ts` and implement **sl
 ```ts
 // src/hooks.server.ts
 import type { Handle } from '@sveltejs/kit';
-import { validateSessionToken } from '$lib/server/auth';
+import { validateSessionToken } from '#lib/server/auth';
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const token = event.cookies.get('__Host-session');

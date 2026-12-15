@@ -31,7 +31,7 @@ On persistent servers, reuse a single connection pool in `src/lib/server/db.ts` 
 // src/lib/server/db.ts
 import postgres from 'postgres';
 import { drizzle } from 'drizzle-orm/postgres-js';
-import { DATABASE_URL } from '$env/static/private';
+import { DATABASE_URL } from '$app/env/static/private';
 import * as schema from './schema';
 
 const client = postgres(DATABASE_URL, { max: 10 });
@@ -40,13 +40,13 @@ export const db = drizzle(client, { schema });
 
 ### Serverless & Edge (`@neondatabase/serverless`)
 
-In Vercel Functions, Netlify Edge, or Cloudflare Workers, TCP sockets cannot safely outlive a request. Use Neon's HTTP driver per request or via `$env/dynamic/private`:
+In Vercel Functions, Netlify Edge, or Cloudflare Workers, TCP sockets cannot safely outlive a request. Use Neon's HTTP driver per request or via `$app/env/dynamic/private`:
 
 ```ts
 // src/lib/server/db.ts
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
-import { env } from '$env/dynamic/private';
+import { env } from '$app/env/dynamic/private';
 import * as schema from './schema';
 
 export function getDb() {
@@ -82,7 +82,7 @@ Turso speaks HTTP/WebSockets via `@libsql/client/web`, making it compatible with
 // src/lib/server/turso.ts
 import { createClient } from '@libsql/client/web';
 import { drizzle } from 'drizzle-orm/libsql';
-import { env } from '$env/dynamic/private';
+import { env } from '$app/env/dynamic/private';
 
 export function getTursoDb() {
 	const client = createClient({
@@ -169,7 +169,7 @@ Keep all database queries in `src/lib/server/` modules and call them from `+page
 import * as v from 'valibot';
 import { query, command, getRequestEvent } from '$app/server';
 import { error } from '@sveltejs/kit';
-import { getDb } from '$lib/server/db';
+import { getDb } from '#lib/server/db';
 
 export const listNotes = query(async () => {
 	const { locals } = getRequestEvent();

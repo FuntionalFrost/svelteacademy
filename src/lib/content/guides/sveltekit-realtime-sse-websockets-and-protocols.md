@@ -196,7 +196,7 @@ When receiving third-party webhooks (Stripe, GitHub, Resend), always read the **
 ```ts
 // src/routes/api/webhooks/stripe/+server.ts
 import { error, json } from '@sveltejs/kit';
-import { WEBHOOK_SECRET } from '$env/static/private';
+import { WEBHOOK_SECRET } from '$app/env/static/private';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {
