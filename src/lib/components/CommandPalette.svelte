@@ -148,15 +148,25 @@
 	}
 </script>
 
+<svelte:window
+	onkeydown={(e) => {
+		if (e.key === 'Escape' && isOpen) {
+			e.preventDefault();
+			isOpen = false;
+		}
+	}}
+/>
+
 <!-- Visible Trigger Button in Header -->
 <button
+	type="button"
 	onclick={() => (isOpen = true)}
 	class="inline-flex shrink-0 items-center gap-2 rounded-xl border border-border bg-card/60 px-3.5 py-1.5 text-sm whitespace-nowrap text-muted-foreground shadow-xs transition hover:border-primary/40 hover:text-foreground"
 	aria-label="Search Academy"
 >
 	<Search class="size-4 shrink-0" />
-	<span class="hidden whitespace-nowrap sm:inline-block">Search runes, guides...</span>
-	<span class="hidden sm:inline-block">
+	<span class="hidden whitespace-nowrap lg:inline-block">Search runes, guides...</span>
+	<span class="hidden md:inline-block">
 		<Kbd size="xs">⌘K</Kbd>
 	</span>
 </button>
@@ -172,6 +182,9 @@
 
 	<!-- Modal Box -->
 	<div
+		role="dialog"
+		aria-modal="true"
+		aria-label="Search Academy"
 		class="animate-in zoom-in-95 fade-in fixed top-1/4 left-1/2 z-50 w-full max-w-xl -translate-x-1/2 p-4 duration-200"
 	>
 		<div class="overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
@@ -186,6 +199,8 @@
 					class="w-full bg-transparent text-sm text-foreground outline-hidden placeholder:text-muted-foreground"
 				/>
 				<button
+					type="button"
+					aria-label="Close search"
 					onclick={() => (isOpen = false)}
 					class="rounded-lg p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
 				>
@@ -202,6 +217,7 @@
 				{:else}
 					{#each filteredItems as item (item.id)}
 						<button
+							type="button"
 							onclick={() => navigateTo(item)}
 							class="flex w-full items-start gap-3 rounded-xl p-3 text-left transition hover:bg-accent/60"
 						>

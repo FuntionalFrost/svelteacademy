@@ -101,7 +101,9 @@
 				<ThemeToggle />
 
 				<button
+					type="button"
 					onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
+					aria-expanded={mobileMenuOpen}
 					class="inline-flex size-9 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground transition hover:text-foreground md:hidden"
 					aria-label="Toggle Navigation Menu"
 				>

@@ -46,7 +46,7 @@
 
 <div class="my-6 rounded-2xl bg-zinc-950 p-4 text-zinc-100 shadow-2xl sm:p-6">
 	<!-- Top Bar -->
-	<div class="flex items-center justify-between gap-3 border-b border-zinc-800/80 pb-4">
+	<div class="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-800/80 pb-4">
 		<div class="flex min-w-0 items-center gap-2.5">
 			<div
 				class="flex size-8 shrink-0 items-center justify-center rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-cyan-400"
@@ -54,10 +54,10 @@
 				<Cpu class="size-4" />
 			</div>
 			<div class="min-w-0">
-				<h3 class="truncate text-base font-bold text-zinc-100 sm:text-lg">
+				<h3 class="text-base font-bold text-zinc-100 sm:text-lg">
 					Interactive Svelte 5 Rune Inspector
 				</h3>
-				<p class="truncate text-xs text-zinc-400 sm:text-sm">
+				<p class="text-xs text-zinc-400 sm:text-sm">
 					Observe $state mutations trigger $derived signals and $effect observers
 				</p>
 			</div>
@@ -96,7 +96,7 @@
 					<button
 						type="button"
 						onclick={() => (count -= 1)}
-						class="flex-1 rounded-lg bg-zinc-900 py-1.5 font-mono text-xs font-bold text-zinc-200 transition hover:bg-zinc-800 active:scale-95"
+						class="flex-1 rounded-lg bg-zinc-800 py-1.5 font-mono text-xs font-bold text-zinc-100 transition hover:bg-zinc-700 active:scale-95"
 					>
 						-1
 					</button>
@@ -120,6 +120,7 @@
 					type="range"
 					min="1"
 					max="10"
+					aria-label="Multiplier"
 					bind:value={multiplier}
 					class="w-full cursor-pointer accent-cyan-400"
 				/>
@@ -173,7 +174,9 @@
 							<div class="border-b border-zinc-800/50 pb-1 leading-normal last:border-none">
 								<span class="block text-[10px] text-zinc-500">{log.time}</span>
 								<span class="font-semibold text-purple-400">$effect triggered</span>
-								<span class="text-zinc-300"> → count: {log.count}, mult: {log.multiplied}</span>
+								<span class="text-zinc-300">
+									→ count: {log.count}, multiplied: {log.multiplied}
+								</span>
 							</div>
 						{/each}
 					</div>

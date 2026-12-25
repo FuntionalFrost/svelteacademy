@@ -126,7 +126,9 @@
 	<div class="h-1 w-full bg-linear-to-r from-cyan-500 via-orange-500 to-emerald-500"></div>
 
 	<!-- Component Title Bar -->
-	<div class="flex items-center justify-between gap-3 border-b border-zinc-800/80 p-4 pb-4 sm:p-5">
+	<div
+		class="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-800/80 p-4 pb-4 sm:p-5"
+	>
 		<div class="flex min-w-0 items-center gap-2.5">
 			<div
 				class="flex size-9 shrink-0 items-center justify-center rounded-xl border border-orange-500/30 bg-orange-500/10 text-orange-400"
@@ -134,15 +136,16 @@
 				<Share2 class="size-5" />
 			</div>
 			<div class="min-w-0">
-				<h3 class="truncate text-base font-bold text-zinc-100 sm:text-lg">
+				<h3 class="text-base font-bold text-zinc-100 sm:text-lg">
 					Svelte 5 Class State & Context Inspector
 				</h3>
-				<p class="truncate text-xs text-zinc-400 sm:text-sm">
+				<p class="text-xs text-zinc-400 sm:text-sm">
 					Demonstrating shared object reactivity across components via class instance
 				</p>
 			</div>
 		</div>
 		<button
+			type="button"
 			onclick={() => store.reset()}
 			class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100"
 		>
@@ -182,15 +185,15 @@
 						<span>Name</span>
 						<input
 							type="text"
-							value={store.user.name}
-							oninput={(e) => store.updateName(e.currentTarget.value)}
-							class="focus:bg-zinc-850 w-full rounded-lg bg-zinc-900 px-3 py-2 text-sm font-medium text-zinc-100 focus:outline-none"
+							bind:value={store.user.name}
+							class="w-full rounded-lg bg-zinc-900 px-3 py-2 text-sm font-medium text-zinc-100 focus:bg-zinc-800 focus:ring-2 focus:ring-cyan-500/40 focus:outline-none"
 						/>
 					</label>
 
 					<div class="flex items-center justify-between pt-1">
 						<span class="text-xs text-zinc-400">Status Flag</span>
 						<button
+							type="button"
 							onclick={() => store.toggleStatus()}
 							class="rounded-lg bg-zinc-900 px-3 py-1.5 font-mono text-xs font-bold text-zinc-200 transition hover:bg-zinc-800 active:scale-95"
 						>
@@ -210,7 +213,7 @@
 							bind:value={newNotificationText}
 							placeholder="New notification..."
 							aria-label="New notification message"
-							class="focus:bg-zinc-850 min-w-0 flex-1 rounded-lg bg-zinc-900 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
+							class="min-w-0 flex-1 rounded-lg bg-zinc-900 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:bg-zinc-800 focus:ring-2 focus:ring-cyan-500/40 focus:outline-none"
 						/>
 						<button
 							type="submit"

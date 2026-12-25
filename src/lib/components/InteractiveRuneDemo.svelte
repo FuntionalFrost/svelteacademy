@@ -11,16 +11,17 @@
 </script>
 
 <div class="my-8 rounded-2xl bg-zinc-950 p-4 text-zinc-100 shadow-2xl sm:p-6">
-	<div class="flex items-center justify-between gap-3 border-b border-zinc-800/80 pb-4">
+	<div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/80 pb-4">
 		<div class="min-w-0">
 			<span class="font-mono text-xs font-bold tracking-wider text-orange-400 uppercase">
 				Live Svelte 5 Playground
 			</span>
-			<h4 class="truncate text-base font-bold text-zinc-100 sm:text-lg">
+			<h3 class="text-base font-bold text-zinc-100 sm:text-lg">
 				Interactive $state & $derived Demo
-			</h4>
+			</h3>
 		</div>
 		<button
+			type="button"
 			onclick={() => {
 				count = 0;
 				step = 1;
@@ -44,6 +45,7 @@
 
 			<div class="flex gap-2">
 				<button
+					type="button"
 					onclick={() => (count -= step)}
 					class="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-zinc-900 py-2 text-sm font-bold text-zinc-200 transition hover:bg-zinc-800 active:scale-95"
 				>
@@ -51,6 +53,7 @@
 					<span>Subtract</span>
 				</button>
 				<button
+					type="button"
 					onclick={() => (count += step)}
 					class="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-orange-500 py-2 text-sm font-bold text-white shadow-xs transition hover:bg-orange-600 active:scale-95"
 				>
@@ -66,6 +69,7 @@
 				<div class="flex gap-1.5">
 					{#each [1, 5, 10] as s (s)}
 						<button
+							type="button"
 							onclick={() => (step = s)}
 							class="rounded-md px-2.5 py-1 font-mono text-xs font-semibold transition {step === s
 								? 'bg-orange-500 text-white shadow-xs'
@@ -96,8 +100,12 @@
 			</div>
 
 			<p class="text-xs leading-relaxed text-zinc-400">
-				✨ Mutating <code class="font-bold text-orange-400">count</code> directly updates these derived
-				values in fine-grained DOM signals without re-rendering the surrounding template tree.
+				✨ Mutating <code
+					class="rounded bg-zinc-900 px-1.5 py-0.5 font-mono font-bold text-orange-400"
+				>
+					count
+				</code> directly updates these derived values in fine-grained DOM signals without re-rendering
+				the surrounding template tree.
 			</p>
 		</div>
 	</div>
