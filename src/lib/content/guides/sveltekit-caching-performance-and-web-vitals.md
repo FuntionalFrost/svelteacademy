@@ -86,7 +86,39 @@ const mod = await modules[`/src/lib/content/learn/${track}/${slug}.md`]();
 
 ---
 
-## 5. Core Web Vitals Checklist (LCP, INP, CLS)
+## 5. Font Preloading, Diagnostics & Waterfall Prevention
+
+### Preloading Fonts in `hooks.server.ts`
+
+SvelteKit preloads JS and CSS automatically, but skips fonts by default so unused weights aren't downloaded. Opt critical fonts in via `resolve(event, { preload })`:
+
+```ts
+// src/hooks.server.ts
+import type { Handle } from '@sveltejs/kit';
+
+export const handle: Handle = async ({ event, resolve }) => {
+	return resolve(event, {
+		preload: (asset) => {
+			if (asset.type === 'font') {
+				return (
+					asset.filename === 'node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2'
+				);
+			}
+			return true;
+		}
+	});
+};
+```
+
+### Preventing Waterfalls & Instrumenting Production
+
+- **Test in `vite preview`**, never `dev`, when measuring Lighthouse or WebPageTest metrics.
+- **Prevent request waterfalls**: Fetch backend dependencies in server `load` functions (ideally in a single DB join or `Promise.all`) instead of chaining sequential client fetches.
+- **Instrument & audit**: Add `Server-Timing` headers or OpenTelemetry for slow APIs, inspect bundle composition with `rollup-plugin-visualizer`, and offload heavy third-party scripts with Partytown.
+
+---
+
+## 6. Core Web Vitals Checklist (LCP, INP, CLS)
 
 - **LCP (Largest Contentful Paint)**: Prerender static marketing/docs routes (`export const prerender = true`), inline critical fonts (`@fontsource-variable/*`), and avoid blocking `load` waterfalls by streaming non-critical promises.
 - **INP (Interaction to Next Paint)**: Keep `$effect` blocks small and untrack unrelated reads (`untrack()`). Offload heavy parsing or syntax highlighting out of main-thread click handlers.

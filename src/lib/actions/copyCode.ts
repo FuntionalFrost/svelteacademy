@@ -1,12 +1,12 @@
 // src/lib/actions/copyCode.ts
 import { toast } from 'yaxa-svelte';
-import type { Action } from 'svelte/action';
+import type { Attachment } from 'svelte/attachments';
 
 /**
- * Svelte Action that attaches sleek floating copy-to-clipboard buttons
+ * Svelte Attachment that attaches sleek floating copy-to-clipboard buttons
  * to all <pre> code blocks within a container element.
  */
-export const enhanceCodeBlocks: Action<HTMLElement> = (node) => {
+export const enhanceCodeBlocks: Attachment<HTMLElement> = (node) => {
 	const preElements = node.querySelectorAll('pre');
 	const cleanups: (() => void)[] = [];
 
@@ -43,9 +43,7 @@ export const enhanceCodeBlocks: Action<HTMLElement> = (node) => {
 		});
 	});
 
-	return {
-		destroy() {
-			cleanups.forEach((c) => c());
-		}
+	return () => {
+		cleanups.forEach((c) => c());
 	};
 };

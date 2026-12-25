@@ -27,29 +27,24 @@ Svelte's compiler emits build-time warnings for common accessibility mistakes—
 
 ---
 
-## 2. Semantic Modals & Focus Management on Navigation
+## 2. Built-In Route Announcements, Focus Management & Modals
 
 Use the native HTML `<dialog>` element (`showModal()`) for accessible modals—it gives you built-in focus trapping, `Escape` dismissal, and `::backdrop` styling with zero library overhead.
 
-In single-page client navigations, screen readers don't automatically announce route changes like a full page reload. Use `afterNavigate` in your root `+layout.svelte` or add an `aria-live="polite"` route announcer:
+During client-side routing, SvelteKit **automatically** injects an `aria-live` route announcer that reads the page's `<title>` (so always provide a unique `<svelte:head><title>...</title></svelte:head>` per page) and resets focus to `<body>` (or an `autofocus` element) after navigation and enhanced form submissions.
 
-```svelte
-<script lang="ts">
-	import { afterNavigate } from '$app/navigation';
-	import { page } from '$app/state';
+Customize focus behavior with `afterNavigate` or preserve scroll and focus on programmatic navigation with `goto(url, { reset: false })`:
 
-	let announcement = $state('');
+```ts
+import { afterNavigate, goto } from '$app/navigation';
 
-	afterNavigate(({ to }) => {
-		if (to) {
-			announcement = `Navigated to ${document.title || page.url.pathname}`;
-		}
-	});
-</script>
+afterNavigate(() => {
+	const target = document.querySelector<HTMLElement>('.focus-me');
+	target?.focus();
+});
 
-<div class="sr-only" aria-live="polite" aria-atomic="true">
-	{announcement}
-</div>
+// Keep current scroll position and focused element when updating filters/tabs
+await goto('/guides?category=runes', { reset: false });
 ```
 
 ---

@@ -245,7 +245,7 @@
 					Level:
 				</span>
 				{#each levels as level (level)}
-					{@const isSelected = selectedLevel === level}
+					{const isSelected = $derived(selectedLevel === level)}
 					<button
 						onclick={() => (selectedLevel = level)}
 						class="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-mono text-xs font-semibold capitalize transition-all {isSelected
@@ -281,8 +281,8 @@
 				Category:
 			</span>
 			{#each data.categories as category (category)}
-				{@const count = getCategoryCount(category)}
-				{@const isSelected = selectedCategory === category}
+				{const count = $derived(getCategoryCount(category))}
+				{const isSelected = $derived(selectedCategory === category)}
 				<button
 					onclick={() => (selectedCategory = category)}
 					class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition-all {isSelected
@@ -316,8 +316,8 @@
 	{#if filteredGuides.length > 0}
 		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 			{#each filteredGuides as guide (guide.slug)}
-				{@const isAdv = guide.level === 'advanced'}
-				{@const isInt = guide.level === 'intermediate'}
+				{const isAdv = $derived(guide.level === 'advanced')}
+				{const isInt = $derived(guide.level === 'intermediate')}
 				<a
 					href={resolve(`guides/${guide.slug}`)}
 					class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5"

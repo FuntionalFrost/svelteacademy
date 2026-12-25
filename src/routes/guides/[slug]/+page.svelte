@@ -88,7 +88,7 @@
 			</header>
 
 			<!-- Article Body -->
-			<article class="prose max-w-none dark:prose-invert" use:enhanceCodeBlocks>
+			<article class="prose max-w-none dark:prose-invert" {@attach enhanceCodeBlocks}>
 				<Content />
 			</article>
 

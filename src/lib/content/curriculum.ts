@@ -110,7 +110,7 @@ export const CURRICULUM_TRACKS: TrackMeta[] = [
 				trackId: 'basic-svelte',
 				trackTitle: 'Basic Svelte',
 				description:
-					'Dynamic classes with class:active, object shorthand, inline style directives, and scoped CSS.',
+					'Dynamic classes, style directives, scoped & global CSS, custom properties, and nested <style> elements.',
 				level: 'beginner',
 				readTime: '4 min read',
 				order: 7

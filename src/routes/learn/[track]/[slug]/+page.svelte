@@ -165,7 +165,7 @@
 			<!-- Markdown Rendered Content with Enhanced Typography -->
 			<article
 				class="prose max-w-none prose-slate dark:prose-invert prose-headings:font-bold prose-headings:tracking-tight prose-a:text-primary prose-a:underline hover:prose-a:opacity-80 prose-pre:rounded-2xl prose-pre:border prose-pre:border-border/80 prose-pre:shadow-lg"
-				use:enhanceCodeBlocks
+				{@attach enhanceCodeBlocks}
 			>
 				<data.content />
 			</article>

@@ -98,9 +98,9 @@
 	<!-- Lesson Item List -->
 	<nav class="flex-1 space-y-1 overflow-y-auto p-3">
 		{#each filteredLessons as lesson (lesson.slug)}
-			{@const isActive = lesson.slug === currentSlug}
-			{@const isDone = learningStore.isCompleted(lesson.trackId, lesson.slug)}
-			{@const lessonHref = resolve(`learn/${lesson.trackId}/${lesson.slug}`)}
+			{const isActive = $derived(lesson.slug === currentSlug)}
+			{const isDone = $derived(learningStore.isCompleted(lesson.trackId, lesson.slug))}
+			{const lessonHref = $derived(resolve(`learn/${lesson.trackId}/${lesson.slug}`))}
 
 			<a
 				href={lessonHref}

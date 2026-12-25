@@ -164,6 +164,31 @@ export const actions: Actions = {
 };
 ```
 
+You can also use `getRequestEvent()` from `$app/server` inside shared auth helpers (and inside Remote Functions, which must always run their own auth check).
+
+### Protecting Multiple Routes (`event.route.id`)
+
+To guard private routes centrally in `src/hooks.server.ts`, match against **`event.route.id`** rather than `event.url.pathname`:
+
+```ts
+// src/hooks.server.ts
+import { redirect, type Handle } from '@sveltejs/kit';
+
+const PUBLIC_ROUTES = new Set(['/', '/login', '/signup']);
+
+export const handle: Handle = async ({ event, resolve }) => {
+	// ...populate event.locals.user from session cookie...
+
+	if (!event.locals.user && !PUBLIC_ROUTES.has(event.route.id ?? '')) {
+		redirect(303, '/login');
+	}
+
+	return resolve(event);
+};
+```
+
+Always prefer `event.route.id` over string checks like `event.url.pathname.startsWith('/admin')`, which can be bypassed by URL-encoded paths such as `/%61dmin`. Note also that prerendered pages and static assets do not invoke `handle`.
+
 ---
 
 ## 5. Password Hashing, OAuth 2.0 & Ecosystem Libraries

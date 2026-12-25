@@ -81,7 +81,7 @@
 			<!-- Desktop Route Links -->
 			<nav class="hidden items-center gap-1.5 md:flex">
 				{#each navItems as item (item.href)}
-					{@const isActive = page.url.pathname.startsWith(item.href)}
+					{const isActive = $derived(page.url.pathname.startsWith(item.href))}
 					<a
 						href={item.href}
 						aria-current={isActive ? 'page' : undefined}
@@ -119,7 +119,7 @@
 			<div class="border-b border-border bg-background p-4 md:hidden">
 				<nav class="flex flex-col space-y-2">
 					{#each navItems as item (item.href)}
-						{@const isActive = page.url.pathname.startsWith(item.href)}
+						{const isActive = $derived(page.url.pathname.startsWith(item.href))}
 						<a
 							href={item.href}
 							aria-current={isActive ? 'page' : undefined}
